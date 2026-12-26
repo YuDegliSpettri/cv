@@ -43,6 +43,40 @@ for (const [width, height] of viewports) {
   }
 }
 
+test('[MOD-02] ruolo, azioni e numeri visibili senza scorrere', async ({ page, browserName }) => {
+  await openSite(page);
+  const facts = page.getByRole('group', { name: 'Il profilo in sintesi' });
+  const explore = page.getByRole('link', { name: 'Esplora il percorso' });
+  const print = page.getByRole('button', { name: 'Stampa CV' });
+  for (const [width, height] of [
+    [1440, 900],
+    [768, 1024],
+    [390, 844],
+    [320, 568]
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (const element of [page.locator('.role'), explore, print, facts]) {
+      await expect(element, `Prima schermata ${width}×${height}`).toBeInViewport({ ratio: 1 });
+    }
+  }
+  await explore.focus();
+  // WebKit on macOS uses Option+Tab to include all interactive controls.
+  const fullKeyboardAccess = browserName === 'webkit' && process.platform === 'darwin';
+  await page.keyboard.press(fullKeyboardAccess ? 'Alt+Tab' : 'Tab');
+  await expect(print).toBeFocused();
+  await page.evaluate(() => {
+    window.print = () => {
+      window.printRequested = true;
+    };
+  });
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => window.printRequested)).toBe(true);
+  await page.emulateMedia({ media: 'print' });
+  await expect(print).toBeHidden();
+  await expect(explore).toBeHidden();
+  await expect(facts).toBeVisible();
+});
+
 test('[NAV] tutti i frammenti, sezione corrente e fondo pagina', async ({ page }, testInfo) => {
   await openSite(page);
   const ids = await page
@@ -217,9 +251,19 @@ test.describe('progressive enhancement', () => {
   test.use({ javaScriptEnabled: false });
   test('[NAV] link utilizzabile senza JavaScript', async ({ page }) => {
     await page.goto('./', { waitUntil: 'load' });
+    await expect(page.getByRole('button', { name: 'Stampa CV' })).toBeHidden();
+    await page.getByRole('link', { name: 'Esplora il percorso' }).click();
+    await expect(page).toHaveURL(/#esperienze$/);
+    await expect(page.locator('#esperienze-titolo')).toBeInViewport();
     await page.locator('.top-nav a[href="#contatti"]').click();
     await expect.poll(() => page.evaluate(() => location.hash)).toBe('#contatti');
     await expect(page.locator('.contact-section')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.menu-toggle')).toBeHidden();
+    await expect(page.locator('.index nav a:visible')).toHaveCount(7);
+    await page.locator('.index a[href="#leadership"]').click();
+    await expect(page).toHaveURL(/#leadership$/);
+    await expect(page.locator('#leadership h2')).toBeInViewport();
   });
 });
 
@@ -246,10 +290,66 @@ for (const theme of ['light', 'dark']) {
   });
 }
 
+test('[PRINT] due fogli A4 con tutte le esperienze e il consenso, senza le schede', async ({
+  page,
+  browserName
+}) => {
+  await openSite(page);
+  const results = page.locator('#risultati');
+  const privacy = page.locator('.print-privacy');
+  await expect(results).toBeVisible();
+  await expect(privacy).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => document.fonts.ready);
+  await expect(results).toBeHidden();
+  await expect(
+    page.locator('.hero-actions, .site-header, .index').filter({ visible: true })
+  ).toHaveCount(0);
+  await expect(page.locator('#esperienze .experience:visible')).toHaveCount(3);
+  await expect(page.locator('.responsibilities li:visible')).toHaveCount(15);
+  await expect(page.locator('.skill-group:visible')).toHaveCount(6);
+  await expect(privacy).toBeVisible();
+  await expect(privacy).toContainText('Autorizzo il trattamento dei dati personali');
+  await expect(privacy).toContainText('Regolamento (UE) 2016/679');
+  await expect(privacy).toContainText('D.Lgs. 196/2003');
+  await expect(page.locator('.contact-value .print-only')).toHaveAttribute(
+    'href',
+    await page.locator('link[rel="canonical"]').getAttribute('href')
+  );
+  await expect(page.locator('footer .print-only')).toHaveAttribute(
+    'href',
+    await page.locator('.contact-value a[href^="mailto:"]').getAttribute('href')
+  );
+  await expect(page.locator('.print-heading')).toHaveCSS('break-before', 'page');
+  // Print emulation lays out the sheets consecutively. A fixed footer covers
+  // overflowing text even when the PDF still has exactly two pages.
+  const { first, second, available } = await page.evaluate(() => {
+    const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const pageHeight = ((297 - 11.5 - 13.5) * 96) / 25.4;
+    return {
+      first: box('#esperienze').bottom - box('main').top,
+      second: box('.print-privacy').bottom - box('.print-heading').top,
+      available: pageHeight - box('footer').height
+    };
+  });
+  expect(first).toBeLessThan(available);
+  expect(second).toBeLessThan(available);
+  if (browserName === 'chromium') {
+    const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
+    // Count page objects, excluding the /Pages tree, in Chromium's local PDF output.
+    expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
+  }
+  await page.emulateMedia({ media: 'screen' });
+  await expect(results).toBeVisible();
+  await expect(privacy).toBeHidden();
+});
+
 test('[STATIC] asset sotto /cv/ e percorsi esclusi dal server', async ({ request }) => {
   for (const [file, type] of [
     ['', 'text/html'],
     ['styles.css', 'text/css'],
+    ['print.css', 'text/css'],
+    ['fonts/fonts.css', 'text/css'],
     ['navigation.js', 'application/javascript'],
     ['favicon.svg', 'image/svg+xml'],
     ['fonts/manrope-latin-variable.woff2', 'font/woff2'],

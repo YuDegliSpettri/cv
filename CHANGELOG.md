@@ -1,5 +1,13 @@
 # Changelog
 
+## Non pubblicato
+
+- “Stampa CV” impagina i contenuti del sito su due fogli A4 con contatti, esperienze complete e autorizzazione al trattamento dei dati in fondo alla seconda pagina.
+- Ridotta l’altezza della barra di navigazione. Sui piccoli schermi il menu raccoglie le sette sezioni, evidenzia quella corrente e lascia Contatti sempre visibile.
+- Aggiunti al Profilo quattro risultati in evidenza in una griglia adattiva visibile solo a schermo.
+- Portati nella prima schermata ruolo, responsabilità e tre dati sul profilo. Aggiunto “Stampa CV” per aprire la stampa del browser.
+- Corretta la voce attiva nell'indice quando Interventi e Contatti portano allo stesso punto. Scorrendo liberamente fino in fondo si attiva Contatti.
+
 ## 2026-10-04
 
 - Eseguiti e documentati percorsi nativi di tastiera, campioni di zoom fino al 200% e stampa Safari A4/Letter; esplicitate le prove VoiceOver e 400% ancora pendenti.

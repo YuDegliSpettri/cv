@@ -18,7 +18,9 @@
     <title lang="en">Mirko Petrucci · Product Manager | Banking &amp; Financial Services</title>
     <link rel="canonical" href="https://yudeglispettri.github.io/cv/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" media="screen" />
+    <link rel="stylesheet" href="print.css" media="print" />
     <script src="navigation.js" defer></script>
   </head>
   <body>
@@ -33,41 +35,95 @@
         <a href="#esperienze">Esperienze</a>
         <a href="#competenze">Competenze</a>
         <a class="contact-link" href="#contatti">Contatti <span aria-hidden="true">↗</span></a>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Menu delle sezioni"
+          aria-expanded="false"
+          popovertarget="indice"
+          hidden
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
       </nav>
     </header>
     <main id="contenuto">
       <section class="hero" id="inizio" aria-labelledby="nome">
-        <div class="hero-top">
-          <p class="eyebrow">Prodotto, persone, tecnologia</p>
-          <span class="edition">Curriculum vitae</span>
-        </div>
         <div class="hero-grid">
           <div class="identity">
-            <h1 id="nome">Mirko<br /><span>Petrucci.</span></h1>
+            <h1 id="nome">
+              Mirko <br /><span>Petrucci<span class="screen-only">.</span></span>
+            </h1>
             <p class="role" lang="en">
-              Product Manager<br />Banking <span class="role-connector">&amp;</span> Financial
-              Services
+              Product Manager <span>Banking &amp; Financial Services</span>
             </p>
           </div>
           <aside class="overview" aria-label="Presentazione">
-            <p class="overview-label">Prodotti digitali per banche e intermediari finanziari</p>
-            <p class="lead">
-              Dalla strategia al go-live.<br />Guido un portafoglio di soluzioni per il leasing, con
-              responsabilità su prodotto, persone e sviluppo commerciale.
+            <p class="location">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.75" />
+              </svg>
+              Milano, Italia
             </p>
-            <div class="personal-detail"><span>Base</span><span>Milano · Italia</span></div>
-            <a class="text-link" href="#esperienze"
-              >Esplora il percorso <span aria-hidden="true">↓</span></a
-            >
+            <p class="lead">
+              In Finomnia definisco la strategia dei prodotti digitali per il leasing e guido il
+              team di analisti.
+            </p>
+            <div class="hero-actions">
+              <a class="explore-link" href="#esperienze">
+                Esplora il percorso
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v16m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+              <button type="button" class="print-cv" hidden>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2" />
+                </svg>
+                Stampa CV
+              </button>
+            </div>
           </aside>
         </div>
-        <div class="hero-bottom">
-          <span lang="en">Product strategy · Portfolio management · People leadership</span
-          ><a href="#profilo" aria-label="Scorri al profilo"><span aria-hidden="true">↓</span></a>
+        <div class="profile-facts" role="group" aria-label="Il profilo in sintesi">
+          <div><strong>14+</strong><span>Anni di esperienza</span></div>
+          <div><strong>24</strong><span lang="en">Business Analyst</span></div>
+          <div><strong>9+</strong><span>Clienti in portafoglio</span></div>
         </div>
       </section>
       <div class="resume-layout">
-        <aside class="index" aria-label="Indice del curriculum">
+        <aside class="index" aria-label="Indice del curriculum" id="indice">
           <p class="eyebrow">Il curriculum</p>
           <nav aria-label="Sezioni del curriculum">
             <a href="#profilo"><span>01</span> Profilo</a>
@@ -86,32 +142,66 @@
               <h2 id="profilo-titolo">Il mio profilo</h2>
             </div>
             <p class="profile-text">
-              Oltre 14 anni tra prodotti digitali, progetti IT e soluzioni FinTech.
+              Dall’analisi dei processi alla guida di un portafoglio di prodotti digitali.
             </p>
             <p class="body-copy">
-              Sono <span lang="en">Product Manager</span> in <strong>Finomnia</strong>, dove
-              gestisco un portafoglio di soluzioni per il leasing destinato a banche e intermediari
-              finanziari. Guido 24 <span lang="en">Business Analyst</span> e coordino fornitori e
-              gruppi di lavoro internazionali.
+              Ho iniziato come <span lang="en">Business Analyst</span> in Liscor. In Finwave ho
+              seguito il portale clienti per il leasing, dai primi requisiti al lancio in Europa.
             </p>
             <p class="body-copy profile-followup">
-              Ho responsabilità su strategia di prodotto, roadmap, backlog, ricerca e sviluppo,
-              delivery e go-live. Integro la gestione del prodotto con sicurezza applicativa,
-              <span lang="en">incident management</span> e sviluppo commerciale.
+              Oggi in <strong>Finomnia</strong> gestisco un portafoglio di soluzioni per banche e
+              intermediari finanziari. Coordino fornitori e gruppi di lavoro internazionali e mi
+              occupo anche di sicurezza applicativa, <span lang="en">incident management</span> e
+              sviluppo commerciale.
             </p>
-            <div class="profile-facts" role="group" aria-label="Il profilo in sintesi">
-              <div><strong>14+</strong><span>Anni di esperienza</span></div>
-              <div>
-                <strong>24</strong><span><span lang="en">Business Analyst</span> nel team</span>
-              </div>
-              <div><strong>9+</strong><span>Clienti del portafoglio</span></div>
-            </div>
+            <section class="highlights" id="risultati" aria-labelledby="risultati-titolo">
+              <h3 id="risultati-titolo">Risultati in evidenza</h3>
+              <ul class="results-grid">
+                <li class="result-reach">
+                  <svg
+                    class="result-globe"
+                    viewBox="0 0 200 200"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="100" cy="100" r="95" />
+                    <path
+                      d="M61.36 13.21a76 95 -24 1 1 77.28 173.58a76 95 -24 1 1 -77.28 -173.58"
+                    />
+                    <path
+                      d="M61.36 13.21a43 95 -24 1 1 77.28 173.58a43 95 -24 1 1 -77.28 -173.58"
+                    />
+                    <path d="M61.36 13.21l77.28 173.58M13.21 138.64l173.58-77.28" />
+                    <path
+                      d="M15 58Q78 52 126 9M5 96Q92 82 161 27M39 173Q108 118 195 104M74 191Q122 148 185 142"
+                    />
+                  </svg>
+                  <strong><small>Circa</small> 50.000</strong>
+                  <span>Utenti del portale leasing in Europa</span>
+                </li>
+                <li>
+                  <strong>+33%</strong>
+                  <span>Crescita del team di analisti in circa un anno</span>
+                </li>
+                <li class="result-launches">
+                  <strong>5 <span lang="en">go-live</span></strong>
+                  <span>Per clienti italiani ed europei</span>
+                </li>
+                <li class="result-revenue">
+                  <strong>Ricavi ricorrenti</strong>
+                  <span>Introduzione di canoni annuali per il portale leasing</span>
+                </li>
+              </ul>
+            </section>
           </section>
           <section class="resume-section" id="esperienze" aria-labelledby="esperienze-titolo">
             <div class="section-start">
               <div class="section-heading">
                 <span class="section-number">02</span>
-                <h2 id="esperienze-titolo">Esperienze</h2>
+                <h2 id="esperienze-titolo">
+                  <span>Esperienze<span class="print-only"> professionali</span></span>
+                </h2>
               </div>
               <article class="experience">
                 <div class="entry-meta">
@@ -127,17 +217,17 @@
                   </p>
                   <ul class="responsibilities">
                     <li>
-                      Gestione di 9+ clienti tra banche e intermediari finanziari, inclusi 3 clienti
-                      strategici in Italia e all’estero.
+                      Gestione di <b>9+ clienti</b> tra banche e intermediari finanziari, inclusi 3
+                      clienti strategici in Italia e all’estero.
                     </li>
                     <li>
                       Definizione di priorità, roadmap, backlog, nuovi sviluppi e iniziative di
                       R&amp;D, con autonomia decisionale sul perimetro di prodotto.
                     </li>
                     <li>
-                      Guida diretta di 24 <span lang="en">Business Analyst</span>. Crescita del team
-                      da 18 a 24 persone in circa un anno, selezione dei candidati, assegnazione
-                      degli obiettivi e valutazione delle performance.
+                      Guida diretta di <b>24 <span lang="en">Business Analyst</span></b
+                      >. Crescita del team da <b>18 a 24 persone</b> in circa un anno, selezione dei
+                      candidati, assegnazione degli obiettivi e valutazione delle performance.
                     </li>
                     <li>
                       Coordinamento della <span lang="en">software factory</span>, dei consulenti e
@@ -161,17 +251,20 @@
                 <span>Lug 2022 — Ott 2025</span><span class="entry-kind">Finwave S.p.A.</span>
               </div>
               <div class="entry-main">
-                <h3 lang="en">Product Owner &amp;<br />Lead Business Analyst</h3>
+                <h3 lang="en">Product Owner &amp; <br />Lead Business Analyst</h3>
                 <p class="organization">Finwave S.p.A. · Milano</p>
                 <p class="body-copy">
                   Gestione end-to-end del Forward Customer Portal, dai requisiti dei clienti alla
                   delivery delle nuove versioni e al supporto post-rilascio.
                 </p>
                 <ul class="responsibilities">
-                  <li>Gestione di 5 go-live per clienti italiani ed europei.</li>
                   <li>
-                    Lancio del portale leasing, utilizzato da circa 50K+ utenti in Europa, e
-                    creazione da zero di una linea di canoni annuali ricorrenti.
+                    Gestione di <b>5 <span lang="en">go-live</span></b> per clienti italiani ed
+                    europei.
+                  </li>
+                  <li>
+                    Lancio del portale leasing, utilizzato da <b>circa 50.000 utenti</b> in Europa,
+                    e creazione da zero di una linea di <b>canoni annuali ricorrenti</b>.
                   </li>
                   <li>
                     Analisi e formalizzazione dei requisiti, stima di tempi e costi, predisposizione
@@ -203,7 +296,8 @@
                   <li>Analisi per progetti di startup e upgrade tecnologico.</li>
                   <li>
                     Definizione dei requisiti di <span lang="en">system integration</span>, inclusi
-                    KYC su Corvallis e <span lang="en">document management</span> su Arxivar.
+                    <b>KYC su Corvallis</b> e <span lang="en">document management</span> su
+                    <b>Arxivar</b>.
                   </li>
                   <li>
                     Definizione dei requisiti di <span lang="en">data migration</span> tra sistemi
@@ -218,6 +312,11 @@
               </div>
             </article>
           </section>
+          <div class="print-only print-heading">
+            <span class="wordmark-symbol">mp.</span>
+            <strong>Mirko Petrucci</strong>
+            <span lang="en">Product Manager &nbsp; / &nbsp; Banking &amp; Financial Services</span>
+          </div>
           <section class="resume-section" id="leadership" aria-labelledby="leadership-titolo">
             <div class="section-heading">
               <span class="section-number">03</span>
@@ -331,7 +430,9 @@
                   <li>Linux</li>
                   <li>Windows</li>
                   <li>Microsoft Office</li>
-                  <li>Docker <span class="skill-level">/ base</span></li>
+                  <!-- Keep the last word adjacent to the comma added in print. -->
+                  <!-- prettier-ignore -->
+                  <li class="skill-name">Docker <span class="skill-level"><span class="screen-only">/ </span>base</span></li>
                   <li>Kubernetes</li>
                 </ul>
               </div>
@@ -372,8 +473,15 @@
                 </div>
                 <div class="entry-main">
                   <h3>Laurea in Economia e Management</h3>
-                  <p class="organization">Università degli Studi del Molise · Campobasso</p>
-                  <p class="body-copy">Classe di laurea L-18.</p>
+                  <div class="degree">
+                    <p class="organization">Università degli Studi del Molise · Campobasso</p>
+                    <p class="body-copy">
+                      Classe<span class="screen-only"> di laurea</span> L-18<span
+                        class="screen-only"
+                        >.</span
+                      >
+                    </p>
+                  </div>
                 </div>
               </article>
             </div>
@@ -404,9 +512,13 @@
               <h2 id="interventi-titolo">Interventi</h2>
             </div>
             <article class="talk">
-              <p class="talk-meta">Webinar · Maggio 2024 · Relatore principale</p>
-              <h3><span lang="en">Digital Customer Services</span><br />per il mondo Leasing</h3>
+              <p class="talk-meta">
+                <span class="screen-only">Webinar · </span>Mag<span class="screen-only">gio</span>
+                2024<span class="screen-only"> · Relatore principale</span>
+              </p>
+              <h3><span lang="en">Digital Customer Services</span> <br />per il mondo Leasing</h3>
               <p class="body-copy">
+                <span class="print-only">Relatore principale · </span>
                 Webinar realizzato con AnalisiBanka sull’introduzione dei
                 <span lang="en">Digital Customer Services</span> per società di leasing, banche e
                 intermediari finanziari.
@@ -419,7 +531,9 @@
         <div class="contact-intro">
           <p class="eyebrow">07 / Contatti</p>
           <h2 id="contatti-titolo">Restiamo<br />in contatto.</h2>
-          <p class="contact-location">Milano · Italia</p>
+          <p class="contact-location">
+            Milano<span class="screen-only"> ·</span><span class="print-only">,</span> Italia
+          </p>
         </div>
         <div class="contact-details">
           <div>
@@ -428,15 +542,24 @@
               <a href="mailto:mirko.petrucci@yahoo.it"
                 >mirko.petrucci@yahoo.it <span aria-hidden="true">↗</span></a
               >
+              <a class="print-only" href="https://yudeglispettri.github.io/cv/"
+                >yudeglispettri.github.io/cv/</a
+              >
             </p>
           </div>
         </div>
       </section>
+      <p class="print-only print-privacy">
+        Autorizzo il trattamento dei dati personali indicati nel presente CV esclusivamente per la
+        ricerca e la selezione del personale, nel rispetto del Regolamento (UE) 2016/679 e del
+        D.Lgs. 196/2003 e successive modifiche.
+      </p>
     </main>
     <footer>
       <span
         >Mirko Petrucci <span class="footer-divider">/</span> CV aggiornato a settembre 2026</span
-      ><a href="#inizio">Torna all’inizio <span aria-hidden="true">↑</span></a>
+      ><a class="print-only" href="mailto:mirko.petrucci@yahoo.it">mirko.petrucci@yahoo.it</a>
+      <a href="#inizio">Torna all’inizio <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>

@@ -1,6 +1,8 @@
 module.exports = [
   'index.html',
   'styles.css',
+  'print.css',
+  'fonts/fonts.css',
   'navigation.js',
   'favicon.svg',
   'fonts/manrope-latin-variable.woff2',
