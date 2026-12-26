@@ -1,0 +1,407 @@
+/* The bottom margin reserves space for the repeating footer and page count. */
+@page {
+  size: A4;
+  margin: 11.5mm 14mm 13.5mm;
+  @bottom-right {
+    content: counter(page, decimal-leading-zero) ' / ' counter(pages, decimal-leading-zero);
+    font:
+      700 8.8pt 'DM Sans',
+      Arial,
+      sans-serif;
+    letter-spacing: 0.045em;
+    color: #2049c9;
+    vertical-align: top;
+    margin-top: -4.1mm;
+  }
+}
+:root {
+  color-scheme: light;
+  --ink: #121e37;
+  --blue: #2049c9;
+  --gray: #35465f;
+  --line: #c2cedf;
+  --display: 'Manrope', Arial, sans-serif;
+  --section-gap: 6mm;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+body {
+  color: var(--ink);
+  background: white;
+  font:
+    10.35pt/1.29 'DM Sans',
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.screen-only,
+.site-header,
+.skip-link,
+.overview,
+.index,
+.profile .section-heading,
+.highlights,
+.section-number,
+.leadership-intro,
+.contact-intro .eyebrow,
+.contact-intro h2,
+.contact-label,
+.contact-value span,
+footer a[href='#inizio'],
+br {
+  display: none;
+}
+.index::backdrop {
+  display: none;
+}
+
+/* Place the existing summary below the profile, before work history. */
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 182mm;
+  margin-inline: auto;
+}
+.hero,
+.resume-layout,
+.resume-content {
+  display: contents;
+}
+.hero-grid {
+  order: -3;
+  padding-bottom: 3.65mm;
+  border-bottom: 1.55pt solid var(--ink);
+}
+h1 {
+  font: 740 28pt/1.12 var(--display);
+  letter-spacing: -0.05em;
+}
+h1 > span {
+  color: var(--blue);
+  margin-left: 0.55mm;
+}
+.role {
+  font-size: 11.2pt;
+  font-weight: 600;
+  margin-top: 0.85mm;
+}
+.role span::before {
+  content: '/ ';
+  color: #7d8ba1;
+  font-weight: 400;
+  margin: 0 1.15mm;
+}
+.contact-section {
+  order: -3;
+  position: absolute;
+  top: 0.55mm;
+  right: 0;
+  color: var(--gray);
+  background: white;
+  text-align: right;
+  font-size: 9.65pt;
+  line-height: 1.41;
+}
+.contact-value a {
+  display: block;
+  color: var(--blue);
+}
+.contact-value a[href^='mailto:'] {
+  font-weight: 620;
+  color: var(--ink);
+}
+.profile {
+  order: -2;
+  margin-top: 4.2mm;
+}
+.profile-text {
+  font: 675 11.55pt/1.27 var(--display);
+  letter-spacing: -0.017em;
+  margin-bottom: 1.35mm;
+}
+.profile .body-copy {
+  display: inline;
+}
+.profile strong {
+  font-weight: inherit;
+}
+.profile-facts {
+  order: -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 3mm 0 4.2mm;
+  border-block: 0.6pt solid var(--line);
+  padding-block: 3.05mm;
+}
+.profile-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 4.5mm;
+}
+.profile-facts > div + div {
+  padding-left: 4.7mm;
+  border-left: 0.65pt solid var(--line);
+}
+.profile-facts strong {
+  font: 750 16pt/1.04 var(--display);
+  letter-spacing: -0.042em;
+  color: var(--blue);
+}
+.profile-facts span {
+  font-size: 10pt;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.section-heading,
+.languages h3 {
+  break-after: avoid;
+}
+h2,
+.languages h3 {
+  display: flex;
+  align-items: center;
+  font: 735 13.3pt/1.18 var(--display);
+  letter-spacing: -0.037em;
+  margin-bottom: 2.3mm;
+}
+h2::after,
+.languages h3::after {
+  content: '';
+  flex: 1;
+  margin-left: 3.5mm;
+  border-top: 0.65pt solid var(--line);
+}
+h3,
+dt {
+  font: inherit;
+  font-weight: 660;
+  letter-spacing: -0.01em;
+}
+.experience,
+.leadership-list article,
+.skill-group,
+.languages dl > div,
+.talk,
+.print-privacy {
+  break-inside: avoid;
+}
+.entry-meta,
+.entry-main {
+  display: contents;
+}
+.experience,
+.talk {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 2.8mm;
+}
+.experience h3,
+.talk h3 {
+  order: -2;
+  grid-area: 1/1;
+}
+.entry-meta > :first-child,
+.talk-meta {
+  grid-area: 1/3;
+  font-size: 9.35pt;
+  color: var(--gray);
+  white-space: nowrap;
+  font-weight: 530;
+}
+.entry-kind,
+#esperienze .organization {
+  order: -1;
+  grid-area: 1/2;
+}
+.experience .body-copy,
+.responsibilities,
+.talk .body-copy {
+  grid-column: 1/-1;
+}
+.body-copy,
+.organization,
+.skill-list,
+dd {
+  color: var(--gray);
+  text-wrap: pretty;
+}
+#esperienze .entry-kind {
+  display: none;
+}
+#esperienze h3 {
+  font: 730 11.5pt/1.25 var(--display);
+  letter-spacing: -0.023em;
+  color: var(--blue);
+}
+#esperienze .organization {
+  font-weight: 570;
+  font-size: 9.85pt;
+}
+#esperienze .body-copy {
+  margin-top: 1.1mm;
+}
+#esperienze > .experience {
+  border-top: 0.65pt solid var(--line);
+  padding-top: 2.7mm;
+  margin-top: 3.1mm;
+}
+.responsibilities {
+  padding-left: 4.2mm;
+  margin-top: 1.3mm;
+}
+.responsibilities li {
+  padding-left: 0.6mm;
+  text-wrap: pretty;
+}
+.responsibilities li + li {
+  margin-top: 0.95mm;
+}
+.responsibilities li::marker {
+  font-size: 0.87em;
+  color: var(--blue);
+}
+b {
+  font-weight: 660;
+}
+
+/* A new sheet starts with the management assessment. */
+.print-heading {
+  break-before: page;
+  break-after: avoid;
+  display: flex;
+  align-items: center;
+  border-bottom: 1.55pt solid var(--ink);
+  padding-bottom: 2.7mm;
+  gap: 3.5mm;
+}
+.wordmark-symbol {
+  font: 800 19.5pt/1.1 var(--display);
+  letter-spacing: -0.095em;
+  color: var(--blue);
+}
+.print-heading strong {
+  font-weight: 665;
+  font-size: 11.3pt;
+}
+.print-heading span:last-child {
+  margin-left: auto;
+  color: var(--gray);
+  font-size: 9.6pt;
+}
+.print-heading ~ .resume-section,
+.languages,
+.print-privacy {
+  margin-top: var(--section-gap);
+}
+.leadership-list article,
+.skill-group,
+.languages dl > div {
+  display: grid;
+  grid-template-columns: 45mm 1fr;
+  gap: 3.7mm;
+}
+.leadership-list article + article,
+.skill-group + .skill-group,
+.languages dl > div + div {
+  margin-top: 2.35mm;
+}
+.leadership-list h3,
+.skill-group h3 {
+  text-wrap: balance;
+}
+.assessment-source {
+  margin-top: 1.65mm;
+  font-size: 8.85pt;
+  color: var(--gray);
+}
+.skill-list li {
+  display: inline;
+}
+.skill-list li:not(:last-child)::after {
+  content: ',';
+}
+.skill-list .skill-name {
+  display: inline-block;
+  white-space: nowrap;
+}
+.skill-level::before {
+  content: '(';
+}
+.skill-level::after {
+  content: ')';
+}
+.languages dd span + span::before {
+  content: ' / ';
+}
+.education h3,
+.talk h3 {
+  font-size: 10.6pt;
+  line-height: 1.24;
+  font-weight: 680;
+  letter-spacing: -0.008em;
+}
+.education .entry-kind {
+  font-size: 9.45pt;
+  font-weight: 545;
+  color: var(--gray);
+}
+.education .entry-kind::before {
+  content: '· ';
+}
+.education .organization,
+.degree,
+.talk .body-copy {
+  grid-area: 2/1 / auto/-1;
+  font-size: 10pt;
+  margin-top: 0.22mm;
+}
+.degree p {
+  display: inline;
+}
+.degree .body-copy::before {
+  content: '· ';
+}
+#formazione > .experience {
+  margin-top: 2.25mm;
+}
+.print-privacy {
+  font-size: 9.15pt;
+  line-height: 1.28;
+  color: var(--gray);
+  text-wrap: balance;
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2mm 16mm 0 0;
+  border-top: 0.65pt solid var(--line);
+  color: var(--gray);
+  font-size: 8.8pt;
+}
+.footer-divider {
+  margin: 0 1mm;
+}
