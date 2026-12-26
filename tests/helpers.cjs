@@ -92,6 +92,12 @@ async function assertHeaderOffset(page) {
 }
 
 async function activateSection(page, id) {
+  const toggle = page.locator('.menu-toggle');
+  if (await toggle.isVisible()) {
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  }
   await page.locator(`.index a[href="#${id}"]`).focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => location.hash)).toBe(`#${id}`);

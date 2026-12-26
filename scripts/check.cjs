@@ -98,15 +98,16 @@ async function main() {
       }
     }
   }
-  if (fs.existsSync(path.join(siteRoot, 'styles.css'))) {
+  for (const file of files.filter((name) => name.endsWith('.css'))) {
+    if (!fs.existsSync(path.join(siteRoot, file))) continue;
     const result = await stylelint.lint({
-      code: fs.readFileSync(path.join(siteRoot, 'styles.css'), 'utf8'),
-      codeFilename: path.join(root, 'styles.css'),
+      code: fs.readFileSync(path.join(siteRoot, file), 'utf8'),
+      codeFilename: path.join(root, file),
       configFile: path.join(root, 'stylelint.config.cjs')
     });
     for (const resultFile of result.results) {
       for (const warning of resultFile.warnings) {
-        errors.push(`styles.css:${warning.line}:${warning.column}: CSS_INVALID ${warning.text}`);
+        errors.push(`${file}:${warning.line}:${warning.column}: CSS_INVALID ${warning.text}`);
       }
       if (resultFile.invalidOptionWarnings.length)
         throw new Error(JSON.stringify(resultFile.invalidOptionWarnings));
@@ -131,7 +132,7 @@ async function main() {
       }
     }
   }
-  for (const file of ['index.html', 'styles.css', 'navigation.js', 'favicon.svg']) {
+  for (const file of files.filter((name) => /\.(html|css|js|svg)$/.test(name))) {
     if (!fs.existsSync(path.join(siteRoot, file))) continue;
     try {
       const formatted = await prettier.check(fs.readFileSync(path.join(siteRoot, file), 'utf8'), {
